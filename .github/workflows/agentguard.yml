@@ -1,0 +1,29 @@
+name: AgentGuard PR Review
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  agentguard:
+    name: Review changed files
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out pull request merge ref
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Run AgentGuard
+        env:
+          AG_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          AG_HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          AG_PULL_NUMBER: ${{ github.event.pull_request.number }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: python3 pr_review.py

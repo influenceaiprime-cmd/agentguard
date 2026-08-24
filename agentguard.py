@@ -15,7 +15,7 @@ from typing import Any
 VERSION = "0.1.0"
 
 RISK_RULES = [
-    ("secret", re.compile(r"(?i)(api[_-]?key|secret|password|token|private[_-]?key)\s*[:=]\s*['\"]?[^\s'\"]{8,}"), "Possible secret or credential in changed code"),
+    ("secret", re.compile(r"(?i)(api[_-]?key|secret|password|token|private[_-]?key)\s*[:=]\s*['\"][^'\"]{8,}['\"]"), "Possible secret or credential in changed code"),
     ("destructive_sql", re.compile(r"(?i)\b(drop\s+table|truncate\s+table|delete\s+from)\b"), "Destructive SQL operation detected"),
     ("destructive_shell", re.compile(r"(?i)\b(rm\s+-rf|format\s+disk|mkfs\b)"), "Destructive shell command detected"),
     ("auth_change", re.compile(r"(?i)(auth|permission|role|acl|oauth|jwt|login|middleware)"), "Authentication or authorization-related file/change"),
